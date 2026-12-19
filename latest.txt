@@ -1,4 +1,4 @@
-version=3.3.9
+version=3.3.10
 date=2026-12-19
 release=https://github.com/tuboshu5418/loom-releases/releases/tag/v3.3.9
 setup=https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.9/Loom-Setup-3.3.9.exe
