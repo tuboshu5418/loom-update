@@ -4,14 +4,14 @@
   "release": "https://github.com/tuboshu5418/loom-releases/releases/tag/v3.3.10",
   "setup": {
     "name": "Loom-Setup-3.3.10.exe",
-    "size": 36724793,
-    "sha256": "90977f9a22d2aa299aebde741bc61574f517bd0c5af7164863a16bc3cd0b905f",
+    "size": 36723852,
+    "sha256": "0a3e80765cef86c852c98c5d1ab542bbd79e6c14df4f801e5045eecffe9c8f47",
     "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.10/Loom-Setup-3.3.10.exe"
   },
   "portable": {
     "name": "Loom-Portable-3.3.10.zip",
-    "size": 34781558,
-    "sha256": "9414cc961eccba1a403ff04c1c0a63f6ca6e8623ed1b10bba7ad6784d9635160",
+    "size": 34780617,
+    "sha256": "3f77583b40ca9bca44fc1833711ed30b9704ed1a1a549f3d55e9cc929b11e4d7",
     "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.10/Loom-Portable-3.3.10.zip"
   }
 }
