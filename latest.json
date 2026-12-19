@@ -5,13 +5,13 @@
   "setup": {
     "name": "Loom-Setup-3.3.9.exe",
     "size": 36719035,
-    "sha256": "88bc867466f2dc9394346dee26b6a8f62fadc301045232bc06ea0275be70644d",
+    "sha256": "5e9d0524da9e8f7472dc77e753e49234d1eecbf81bc0adb8dba223a210aa500b",
     "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.9/Loom-Setup-3.3.9.exe"
   },
   "portable": {
     "name": "Loom-Portable-3.3.9.zip",
     "size": 34775800,
-    "sha256": "f2ab23521d64ae7d856b60d6b8aaeb97f76d1a96f7d59ee95f73265efbc28784",
+    "sha256": "9f613f1a6442dfb9b634dd13fedf772aeac0573a5e9fa97364ba648b24a02191",
     "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.9/Loom-Portable-3.3.9.zip"
   }
 }
