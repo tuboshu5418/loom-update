@@ -1,0 +1,17 @@
+{
+  "version": "3.3.8",
+  "date": "2026-12-19",
+  "release": "https://github.com/tuboshu5418/loom-releases/releases/tag/v3.3.8",
+  "setup": {
+    "name": "Loom-Setup-3.3.8.exe",
+    "size": 36701874,
+    "sha256": "0841801fe64a480ca3cca7aec01afb58064a361c01be95dec1f0149ed163ee71",
+    "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.8/Loom-Setup-3.3.8.exe"
+  },
+  "portable": {
+    "name": "Loom-Portable-3.3.8.zip",
+    "size": 34760452,
+    "sha256": "fa325ff909cc5b044f17c0dba5eb4d9b55bd37152b37832c4ef351f9de67bb3e",
+    "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.8/Loom-Portable-3.3.8.zip"
+  }
+}
