@@ -9,38 +9,38 @@
     "release": "https://github.com/tuboshu5418/loom-releases/releases/tag/v3.3.12",
     "setup": {
       "name": "Loom-Setup-3.3.12.exe",
-      "size": 88328858,
-      "sha256": "a4cab694a1429fef18e8da01f59e7f4d60494f97d42f84850e4590795453916d",
+      "size": 88329704,
+      "sha256": "3708e46431bd3e7171a7728a04fbb8a8d67fc1c882e4cd5a7ac80ffe6d420e09",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Setup-3.3.12.exe"
     },
     "portable": {
       "name": "Loom-Portable-3.3.12.zip",
-      "size": 86385623,
-      "sha256": "440121a14812560f0b4a1152afbcd1805b0c691b7cb995154ed865d8b6c0c293",
+      "size": 86386469,
+      "sha256": "b0b0e7ce516d62528feb8ed0c546bc30ee52aa51985c12ad499968e14b4b1c32",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Portable-3.3.12.zip"
     },
     "setup_full": {
       "name": "Loom-Setup-3.3.12.exe",
-      "size": 88328858,
-      "sha256": "a4cab694a1429fef18e8da01f59e7f4d60494f97d42f84850e4590795453916d",
+      "size": 88329704,
+      "sha256": "3708e46431bd3e7171a7728a04fbb8a8d67fc1c882e4cd5a7ac80ffe6d420e09",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Setup-3.3.12.exe"
     },
     "portable_full": {
       "name": "Loom-Portable-3.3.12.zip",
-      "size": 86385623,
-      "sha256": "440121a14812560f0b4a1152afbcd1805b0c691b7cb995154ed865d8b6c0c293",
+      "size": 86386469,
+      "sha256": "b0b0e7ce516d62528feb8ed0c546bc30ee52aa51985c12ad499968e14b4b1c32",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Portable-3.3.12.zip"
     },
     "setup_default": {
       "name": "Loom-Setup-3.3.12-Default.exe",
-      "size": 11971495,
-      "sha256": "13195250d8f413b6d8e2fe6d4777ef9d12d1fee69a1bcdc5ee4d5d0e92ad3abf",
+      "size": 11972341,
+      "sha256": "0e93c686fbb13a66e048796309f3e00c907874f4761f8bcc6fb7950c44ced115",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Setup-3.3.12-Default.exe"
     },
     "portable_default": {
       "name": "Loom-Portable-3.3.12-Default.zip",
-      "size": 10028260,
-      "sha256": "09b23ebb24c696d585ba396dcef1ee0a9ab7d66f1f8da66f62ab5ce33da8a3f0",
+      "size": 10029106,
+      "sha256": "2b772ebbca646de9374cbbf51890545e86857919f505f79c75556682f0137ec2",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Portable-3.3.12-Default.zip"
     }
   },
@@ -54,38 +54,38 @@
     "release": "https://github.com/tuboshu5418/loom-releases/releases/tag/v3.3.12",
     "setup": {
       "name": "Loom-Setup-3.3.12.exe",
-      "size": 88328858,
-      "sha256": "a4cab694a1429fef18e8da01f59e7f4d60494f97d42f84850e4590795453916d",
+      "size": 88329704,
+      "sha256": "3708e46431bd3e7171a7728a04fbb8a8d67fc1c882e4cd5a7ac80ffe6d420e09",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Setup-3.3.12.exe"
     },
     "portable": {
       "name": "Loom-Portable-3.3.12.zip",
-      "size": 86385623,
-      "sha256": "440121a14812560f0b4a1152afbcd1805b0c691b7cb995154ed865d8b6c0c293",
+      "size": 86386469,
+      "sha256": "b0b0e7ce516d62528feb8ed0c546bc30ee52aa51985c12ad499968e14b4b1c32",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Portable-3.3.12.zip"
     },
     "setup_full": {
       "name": "Loom-Setup-3.3.12.exe",
-      "size": 88328858,
-      "sha256": "a4cab694a1429fef18e8da01f59e7f4d60494f97d42f84850e4590795453916d",
+      "size": 88329704,
+      "sha256": "3708e46431bd3e7171a7728a04fbb8a8d67fc1c882e4cd5a7ac80ffe6d420e09",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Setup-3.3.12.exe"
     },
     "portable_full": {
       "name": "Loom-Portable-3.3.12.zip",
-      "size": 86385623,
-      "sha256": "440121a14812560f0b4a1152afbcd1805b0c691b7cb995154ed865d8b6c0c293",
+      "size": 86386469,
+      "sha256": "b0b0e7ce516d62528feb8ed0c546bc30ee52aa51985c12ad499968e14b4b1c32",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Portable-3.3.12.zip"
     },
     "setup_default": {
       "name": "Loom-Setup-3.3.12-Default.exe",
-      "size": 11971495,
-      "sha256": "13195250d8f413b6d8e2fe6d4777ef9d12d1fee69a1bcdc5ee4d5d0e92ad3abf",
+      "size": 11972341,
+      "sha256": "0e93c686fbb13a66e048796309f3e00c907874f4761f8bcc6fb7950c44ced115",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Setup-3.3.12-Default.exe"
     },
     "portable_default": {
       "name": "Loom-Portable-3.3.12-Default.zip",
-      "size": 10028260,
-      "sha256": "09b23ebb24c696d585ba396dcef1ee0a9ab7d66f1f8da66f62ab5ce33da8a3f0",
+      "size": 10029106,
+      "sha256": "2b772ebbca646de9374cbbf51890545e86857919f505f79c75556682f0137ec2",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Portable-3.3.12-Default.zip"
     }
   }
