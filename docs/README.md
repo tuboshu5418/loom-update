@@ -48,6 +48,7 @@ Loom 是一台会织布的剪贴板：把散落在不同窗口、不同设备、
 - **GitHub 加速**：GUI 见上；仍调用 Loom 127.0.0.1:8118 本地代理，不改 hosts、不装驱动；GitHub 域名 1 MiB 阈值，codeload 分块响应先 Range 探测再并联下载。
 
 ### 版本通道与无感升级
+- **二级更新源**：更新清单/历史版本/说明文档先请求 Cloudflare Pages 镜像 `https://loom-update.pages.dev/`（静态站连接仓库 `tuboshu5418/loom-update`），失败或非 200 回退 `https://tuboshu5418.github.io/loom-update/`；默认包安装包先试 Pages 的 `files/Loom-Setup-<版本>-Default.exe` 并校验 SHA-256，失败再回退 GitHub Release；全量包/大工具包走 GitHub Release（本地加速器辅助）。
 - 启动时 + 每日本地 00:00 读 `latest.txt`；`branch/channel/stable/security_minimum` + 默认包/全量包地址与 SHA-256。
 - 设置 → 更新：检查更新、刷新历史版本、倒回；设置 → 通道：只下载稳定版、跨分支开关、全量包开关、恢复说明文档。
 - 3.3.12 起新流程：先装兄弟目录 `Loom-<版本>` → 迁移 `data\` → 优雅退出旧版 → 再同步数据 → 写新快捷方式/卸载登记 → 启动新版 → 旧版 `/uninstall /S /NoShell` 清理。任一步失败保留旧版。3.3.12 是首个识别通道的版本，故同时作为稳定版；以后稳定版自动为上一版本。
