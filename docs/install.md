@@ -1,17 +1,17 @@
-# Loom 织机 v3.3.12 · 安装与使用
+﻿# Loom 织机 v3.3.13 · 安装与使用
 
 ## 安装
 
-交付目录的 `Loom-Setup-3.3.12.exe`（全量）与 `Loom-Setup-3.3.12-Default.exe`（默认包）是**单文件安装包**，不需要另装 .NET、NSIS 或 Inno Setup，也不联网下载组件。
+交付目录的 `Loom-Setup-3.3.13.exe`（全量）与 `Loom-Setup-3.3.13-Default.exe`（默认包）是**单文件安装包**，不需要另装 .NET、NSIS 或 Inno Setup，也不联网下载组件。
 
-1. 双击 `Loom-Setup-3.3.12.exe`。
+1. 双击 `Loom-Setup-3.3.13.exe`。
 2. 默认安装到 `%LOCALAPPDATA%\Programs\Loom`，可点“浏览…”改目录，再点“安装 Loom”。
 3. 安装程序会创建桌面和开始菜单快捷方式，并在“设置 → 应用 → 已安装的应用”登记卸载项。安装结束可立即启动。
-4. 静默安装（批量分发 / 自动测试）：`Loom-Setup-3.3.12.exe /S`，同样安装到默认目录。也可加 `/DIR=D:\Apps\Loom` 指定目录；自动化/隔离测试可加 `/NoShell` 跳过快捷方式和卸载登记（仅释放文件）。安装器和卸载器都是原生 Win32 程序，内置 miniz 解压 ZIP，不调用 PowerShell。
+4. 静默安装（批量分发 / 自动测试）：`Loom-Setup-3.3.13.exe /S`，同样安装到默认目录。也可加 `/DIR=D:\Apps\Loom` 指定目录；自动化/隔离测试可加 `/NoShell` 跳过快捷方式和卸载登记（仅释放文件）。安装器和卸载器都是原生 Win32 程序，内置 miniz 解压 ZIP，不调用 PowerShell。
 
 卸载：从开始菜单右键卸载，或运行安装目录里的 `uninstall.exe /uninstall`。卸载会结束安装目录内的 Loom / H2O 中继进程，移除快捷方式、HKCU 卸载登记和程序文件（不会主动删除你保存的下载文件）。
 
-如果不希望安装，可直接解压 `Loom-Portable-3.3.12.zip` 到任意目录，运行 `loom.exe`。便携包内是不含个人缓存和运行日志的干净运行目录。
+如果不希望安装，可直接解压 `Loom-Portable-3.3.13.zip` 到任意目录，运行 `loom.exe`。便携包内是不含个人缓存和运行日志的干净运行目录。
 
 ## 启动后做什么
 
@@ -89,10 +89,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\package.ps1 -NoR
 
 产物在 `release\`：
 
-- `Loom-Setup-3.3.12.exe` — 全量单文件安装包（含全部工具；原生 ZIP 解压 + 快捷方式 + HKCU 卸载登记）
-- `Loom-Portable-3.3.12.zip` — 全量便携运行包
-- `Loom-Setup-3.3.12-Default.exe` — 默认包单文件安装包（不含链接解析/自动执行器/软件打包器，可由工坊补下）
-- `Loom-Portable-3.3.12-Default.zip` — 默认包便携运行包
+- `Loom-Setup-3.3.13.exe` — 全量单文件安装包（含全部工具；原生 ZIP 解压 + 快捷方式 + HKCU 卸载登记）
+- `Loom-Portable-3.3.13.zip` — 全量便携运行包
+- `Loom-Setup-3.3.13-Default.exe` — 默认包单文件安装包（不含链接解析/自动执行器/软件打包器，可由工坊补下）
+- `Loom-Portable-3.3.13-Default.zip` — 默认包便携运行包
 - `SHA256SUMS.txt`、`manifest.json` — 校验与元数据
 
 `-SkipBuild` 跳过编译直接用现有产物；`-NoRun` 打包后不自动启动；`-Version x.y.z` 改版本标签。只构建不打包用 `packaging\build.ps1`。
@@ -101,8 +101,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\package.ps1 -NoR
 
 - 设置 → 更新：查看当前版本、检查更新、刷新旧版本列表、倒回任意历史版本；3.3.12 起启动时会读取 `latest.txt` 的 `branch/channel/stable/security_minimum`。
 - 设置 → 通道：只下载稳定版（自动倒回最后一个稳定版，之后只跟随 `stable`）；允许跨分支自动更新（关闭后仅当前分支补丁自动更新）；更新使用全量包（默认包更新更快、更小）；恢复说明文档。
-- 同分支补丁始终静默自动更新；低于安全最低版本会强制升级到 latest。3.3.12 是首个识别通道的版本，因此同时作为当前稳定版；下个版本发布后稳定版自动变成 3.3.12。
+- 同分支补丁始终静默自动更新；低于安全最低版本会强制升级到 latest。3.3.12 是首个识别通道的版本；3.3.13 发布后，稳定版为 3.3.12（体验版往前移一个版本）。
 - 新流程先安装到兄弟目录 `Loom-<版本>`，完整迁移 `data\` 后再优雅退出旧版、写快捷方式、启动新版、卸载旧目录；失败保留旧版。3.3.11 及更早客户端升级到本版仍走旧 `/UPDATE`；从本版起后续更新使用新流程。
+
+## 更新源：先 Cloudflare Pages，再 GitHub Pages
+
+- 更新清单、历史版本表、说明文档均先请求 Cloudflare Pages 静态站 `https://loom-update.pages.dev/`（连接 GitHub 仓库 `tuboshu5418/loom-update`，推送/提交后自动构建）；Cloudflare 返回非 200 或网络失败时自动回退 `https://tuboshu5418.github.io/loom-update/`。更新日志会写 `manifest source=pages.dev (first)` 或 `github.io (fallback)`。
+- 默认包更新还会先尝试 Pages 上的安装包镜像 `https://loom-update.pages.dev/files/Loom-Setup-<版本>-Default.exe`，通过 SHA-256 校验后使用；镜像缺失、下载失败或校验不符才回退 GitHub Release。全量包及 60 MB 的链接解析工具超过 Pages 单文件 25 MB 限制，直接走 GitHub Release（Loom 本地加速器会辅助稳定连接）。
+- Pages 镜像内容与 GitHub Pages 同步：最新指针、版本表、工具清单、归档页、三份说明文档，以及默认包/默认便携包。
 
 ## 问题反馈与上传 GitHub
 
