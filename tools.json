@@ -13,7 +13,7 @@
       "entry": "main.exe",
       "zip": "Loom-Tool-downloader-3.3.12.zip",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Tool-downloader-3.3.12.zip",
-      "zip_sha256": "a7cacf498725227ead23ebfe20e51eaa5ba3ca6cfb9b28d925549d9b1cca5859",
+      "zip_sha256": "eeacff6e5a0a2ce3a2319ce7ec76efc1f9bcde116e3fc8ffc86bd670f1bfb36d",
       "zip_size": 906804,
       "hidden": false
     },
@@ -28,7 +28,7 @@
       "entry": "main.exe",
       "zip": "Loom-Tool-github-accel-3.3.12.zip",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Tool-github-accel-3.3.12.zip",
-      "zip_sha256": "6f2809ba304a9edb789ac64973ae8001584a5f7af505957fd621089413518921",
+      "zip_sha256": "515fa46b8161258f08803c9e1014eb76dcf6a7853a248d4a57859f5c249faad8",
       "zip_size": 446613,
       "hidden": false
     },
@@ -73,8 +73,8 @@
       "entry": "index.html",
       "zip": "Loom-Tool-h2o-3.3.12.zip",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Tool-h2o-3.3.12.zip",
-      "zip_sha256": "a814b969100a03f30f94c5b6b755329f328c4b767739d083682e30782a870f0e",
-      "zip_size": 664394,
+      "zip_sha256": "cb1582ca99a948a3998e6f5169053395184dfbc07eec3e90d8b4f71ba7403d6a",
+      "zip_size": 664395,
       "hidden": false
     },
     {
@@ -88,8 +88,8 @@
       "entry": "main.exe",
       "zip": "Loom-Tool-link-parser-3.3.12.zip",
       "url": "https://github.com/tuboshu5418/loom-releases/releases/download/v3.3.12/Loom-Tool-link-parser-3.3.12.zip",
-      "zip_sha256": "26f47c651ed2835872ed52712f55781a16dca6927075ae5bc691f91616c905a2",
-      "zip_size": 62893915,
+      "zip_sha256": "f576c99aab018964c897db4d51d2c87ebe3bafb952781081045089d45a159fc9",
+      "zip_size": 62893916,
       "hidden": false
     },
     {
