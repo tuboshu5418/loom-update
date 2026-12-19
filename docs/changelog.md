@@ -1,6 +1,13 @@
-# Loom 织机 v3.3.12 / 传输协议 2.0 · 变更说明
+# Loom 织机 v3.3.13 / 传输协议 2.0 · 变更说明
 
 本文件按“改了什么、如何验证、边界在哪里”记录这一轮集中修改。历史源码的只读备份位于 `_baseline_src\`（开发用，不进入安装包）。
+
+## v3.3.13：Cloudflare Pages 二级更新源
+
+- **二级获取更新**：更新清单、历史版本表、说明文档现在先请求 Cloudflare Pages（`https://loom-update.pages.dev/`，静态部署并连接 GitHub 仓库 `tuboshu5418/loom-update`，提交即自动构建），请求失败/非 200 再回退 GitHub Pages（`https://tuboshu5418.github.io/loom-update/`）。日志记录 `manifest source=pages.dev (first)` 或 `github.io (fallback)`、`history source`、`docs ... from ...`。
+- **默认包下载也先试 Pages**：`Loom-Setup-<版本>-Default.exe` 镜像放在 Pages 的 `files/`（单文件 11.4 MB，低于 Pages 25 MB 限制）。更新默认包时先下载 Pages 镜像并校验 SHA-256，失败/缺失/校验不符再回退 GitHub Release（由 Loom 本地加速器辅助稳定）。全量包与 60 MB 的链接解析工具 zip 超过 Pages 单文件限制，仍走 GitHub Release；旧的实验版没有镜像时自动回退 GitHub。
+- **Pages 镜像内容**：`latest.txt`、`latest.json`、`versions.txt`、`tools.json`、`index.html`、`docs/README.md`、`docs/install.md`、`docs/changelog.md`、`files/Loom-Setup-3.3.12-Default.exe`、`files/Loom-Portable-3.3.12-Default.zip`（3.3.13 对应文件在发布时同步上传）。
+- **版本**：3.3.13（3.3.12 成为稳定版；设置 → 通道页稳定版说明已改为通用文案）。
 
 ## v3.3.12：版本通道 / 版本号文件夹无感升级 / 工坊工具包 / 新工具界面 / 网络下载修复
 
