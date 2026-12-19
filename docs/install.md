@@ -1,17 +1,17 @@
-﻿# Loom 织机 v3.3.13 · 安装与使用
+﻿# Loom 织机 v3.3.14 · 安装与使用
 
 ## 安装
 
-交付目录的 `Loom-Setup-3.3.13.exe`（全量）与 `Loom-Setup-3.3.13-Default.exe`（默认包）是**单文件安装包**，不需要另装 .NET、NSIS 或 Inno Setup，也不联网下载组件。
+交付目录的 `Loom-Setup-3.3.14.exe`（全量）与 `Loom-Setup-3.3.14-Default.exe`（默认包）是**单文件安装包**，不需要另装 .NET、NSIS 或 Inno Setup，也不联网下载组件。
 
-1. 双击 `Loom-Setup-3.3.13.exe`。
+1. 双击 `Loom-Setup-3.3.14.exe`。
 2. 默认安装到 `%LOCALAPPDATA%\Programs\Loom`，可点“浏览…”改目录，再点“安装 Loom”。
 3. 安装程序会创建桌面和开始菜单快捷方式，并在“设置 → 应用 → 已安装的应用”登记卸载项。安装结束可立即启动。
-4. 静默安装（批量分发 / 自动测试）：`Loom-Setup-3.3.13.exe /S`，同样安装到默认目录。也可加 `/DIR=D:\Apps\Loom` 指定目录；自动化/隔离测试可加 `/NoShell` 跳过快捷方式和卸载登记（仅释放文件）。安装器和卸载器都是原生 Win32 程序，内置 miniz 解压 ZIP，不调用 PowerShell。
+4. 静默安装（批量分发 / 自动测试）：`Loom-Setup-3.3.14.exe /S`，同样安装到默认目录。也可加 `/DIR=D:\Apps\Loom` 指定目录；自动化/隔离测试可加 `/NoShell` 跳过快捷方式和卸载登记（仅释放文件）。安装器和卸载器都是原生 Win32 程序，内置 miniz 解压 ZIP，不调用 PowerShell。
 
 卸载：从开始菜单右键卸载，或运行安装目录里的 `uninstall.exe /uninstall`。卸载会结束安装目录内的 Loom / H2O 中继进程，移除快捷方式、HKCU 卸载登记和程序文件（不会主动删除你保存的下载文件）。
 
-如果不希望安装，可直接解压 `Loom-Portable-3.3.13.zip` 到任意目录，运行 `loom.exe`。便携包内是不含个人缓存和运行日志的干净运行目录。
+如果不希望安装，可直接解压 `Loom-Portable-3.3.14.zip` 到任意目录，运行 `loom.exe`。便携包内是不含个人缓存和运行日志的干净运行目录。
 
 ## 启动后做什么
 
@@ -89,10 +89,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\package.ps1 -NoR
 
 产物在 `release\`：
 
-- `Loom-Setup-3.3.13.exe` — 全量单文件安装包（含全部工具；原生 ZIP 解压 + 快捷方式 + HKCU 卸载登记）
-- `Loom-Portable-3.3.13.zip` — 全量便携运行包
-- `Loom-Setup-3.3.13-Default.exe` — 默认包单文件安装包（不含链接解析/自动执行器/软件打包器，可由工坊补下）
-- `Loom-Portable-3.3.13-Default.zip` — 默认包便携运行包
+- `Loom-Setup-3.3.14.exe` — 全量单文件安装包（含全部工具；原生 ZIP 解压 + 快捷方式 + HKCU 卸载登记）
+- `Loom-Portable-3.3.14.zip` — 全量便携运行包
+- `Loom-Setup-3.3.14-Default.exe` — 默认包单文件安装包（不含链接解析/自动执行器/软件打包器，可由工坊补下）
+- `Loom-Portable-3.3.14-Default.zip` — 默认包便携运行包
 - `SHA256SUMS.txt`、`manifest.json` — 校验与元数据
 
 `-SkipBuild` 跳过编译直接用现有产物；`-NoRun` 打包后不自动启动；`-Version x.y.z` 改版本标签。只构建不打包用 `packaging\build.ps1`。
