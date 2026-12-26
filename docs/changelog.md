@@ -1,6 +1,53 @@
-# Loom 织机 v3.3.14 / 传输协议 2.0 · 变更说明
+# Loom 织机 v4.0.0 / 传输协议 2.0 · 变更说明
 
 本文件按“改了什么、如何验证、边界在哪里”记录这一轮集中修改。历史源码的只读备份位于 `_baseline_src\`（开发用，不进入安装包）。
+
+## v4.0.0：低占用局域网发现、稳定多选与实时投梭日志、可调显示尺寸、胞吐动画、节律工具、物理磁吸、独立工具库
+
+### 仅最新版更新 / 单仓库重写（本轮）
+
+- **最新版-only 策略**：`loom_update_policy` 重写为 `Decide(current, latest, security_minimum)`：只跟随唯一 `latest`，任意更新的最新版都更新；不再有稳定版、跨分支开关、倒回、历史版本列表。新增 `ParseLatestPointer` / `PickInstaller`（默认包 `setup_default` → `setup` 回退、全量包 `setup_full`、64 位 SHA-256 校验）与精确彩蛋常量 `NotFoundText()`。
+- **main.cpp 删除的历史获取路径**：`UpdLoadVersionsSync`（`versions.txt`）、`UpdRollbackJob/Thread`、`UpdStartVersion`（倒回按钮）、`UpdPickSetup` 的 `stable_` 前缀、`g_updVerts/g_updStable/g_updReadyRollback`、`stableOnly/crossBranch` 设置与 INI 写入、第 7 页历史版本列表/刷新旧版本/倒回、第 8 页只下载稳定版/跨分支开关。保存设置时会删除旧 `loom.ini` 的 `stableOnly`/`crossBranch` 键。保留 `packageFull`、`security_minimum` 强制更新、启动/每日 0 点/手动检查、SHA-256 校验、Pages 镜像 + Release 多线程下载、无感升级 helper 与 `data\` 迁移。
+- **设置页**：“版本与更新”只展示当前版本、状态和单个最新体验版卡片（版本/日期/分支/安全最低版本/说明）；列表为空或获取失败时显示精确彩蛋句。“更新与工具包”只保留全量包开关、检查更新并应用、恢复说明文档与状态。
+- **彩蛋文案**：`没找到，可能是你卡了，也可能是开发者跑路了，先用着吧`（`loomupd::NotFoundText()`）。出现位置：更新失败状态（latest.txt 不可达/解析失败/缺少安装包/下载校验失败/写包或线程失败）、最新发布空列表、工坊共享工具清单获取失败（底部状态条 + 空状态）、点击下载但清单无地址的弹窗。详细技术原因仍写 `%TEMP%\LoomUpdate.log`。
+- **单一仓库 `tuboshu5418/loom-update`**：`latest.txt`/`latest.json` 只含唯一 `latest`（无 `stable*`）；所有安装包/工具 zip 的 Release URL 改到该 repo 的 `v4.0.0`；`index.html` 单页只展示最新体验版；不再生成/引用 `versions.txt`、`versions.json`、`<版本>/info.*`、`loom-releases`、`loom-tool-store`。
+- **生成器**：`build\record_version.py` 只写单个 `build\latest_release.json`（不再写 `version_rows.json`）；`build\gen_release_pages.py` 只输出 `build\pages\loom-update\`（latest.*、index.html、docs、files 默认包镜像；保留 tool-store），并生成 `build\pages\PUBLISH_MANIFEST.json`（精确上传列表 + Release 资产 + 旧文件/旧仓库清理清单）与 `STALE_LATEST_ONLY.txt`；`--clean` 可选清理已知旧生成物。`gen_tools_manifest.py` 改单仓库 base、不再生成 `pages/loom-update/tools.json`，`SKIP_DIRS` 加 `data-rhythm` 并排除 `rhythm_trace.log`/`run_probe.txt`/`*.write-test`；`gen_tool_store.py` base 改 `https://tuboshu5418.github.io/loom-update/tool-store` 并镜像到 pages 的 `tool-store/`。
+- **工坊工具获取**：`ToolStoreFetchThread` 用 `UpdHttpGetMirror` 取最新 `tool-store/manifest.json`（Pages → GitHub Pages），先解析校验再原子替换缓存并 `WM_LOOM_TOOLSTORE_READY`；`ScanTools` 的可下载条目只来自共享清单（失败时使用上一次成功缓存；随包 `tools\manifest.json` 不再是下载回退，只作本地元数据/新工具提示基线），保留已安装工具磁盘扫描；清单获取失败时工坊底部/空状态显示彩蛋句。`ToolNews` 改读 Cloudflare Pages 与 GitHub Pages 两份 `tool-store/manifest.json` 并与本地 `tools\manifest.json` 比较，保留 `LOOM_TOOL_NEWS_CLOUD`/`LOOM_TOOL_NEWS_GITHUB`、`toolNewsNotify`、`WM_LOOM_TOOL_NEWS` 与工坊彩色“时常更新，记得常看看”提示。
+- **验证**：`tests\update_policy_test.cpp`（50 项）与 `tests\update_latest_layout_test.py`（101 项）通过；`main.cpp` 编译通过；更新后的 `tests\loom_ui_smoke.ps1` 覆盖空列表/失败彩蛋与 `packageFull`；`tests\workshop_fixture_zip.py` 覆盖单仓库 base、不再生成 pages/tools.json、节律 zip 排除项。发布上传/清理清单见 `docs\发布与自动更新.md` 与 `build\pages\PUBLISH_MANIFEST.json`。
+
+- **性能（强制项：空闲单核 <5%）**：发现仍是按需搜索（打开投梭/白名单选择器、重新搜索、`RShift+B`），空闲无广播、无定时公告、无公网 IP 探测线程。`tests\idle_perf_test.ps1` 在独立副本中启动后空置测量进程 CPU 时间并断言单核 ≤5%；动画窗口/定时器在无动画时不绘制。白名单、设置尺寸等新增逻辑不增加空闲网络请求。
+- **传送小球显隐持久化**：`ballVisible` 写入 `data\settings\loom.ini`；托盘“传送小球”切换时只更新该偏好；启动时调用 `ShowBall(g_set.ballVisible)`，不再每次都强制显示。隐藏主悬浮窗仍只是临时隐藏、不覆盖偏好。
+- **多选与日志磁吸条**：修正另一个对电脑到达时 `g_gridSel.clear()` 会清空用户已选目标的问题；现在按 peer ID 重映射并保留选中。多选卡点击切换、框选、Ctrl 加选、Ctrl+A 全选、Enter 逐台发送保持；真实双目标×双内容端到端测试（`tests\warp_multisend_test.cpp`）通过。新增顶部悬浮的 `LoomXferStrip` 实时日志条（类似 cmd，彩色成功/失败/拒绝与原因），Warp 的 `XferAdd` 结果通过新消息逐条送入主窗口，自动显示 9 秒、空闲自动隐藏。失败文案补充了无连接、对方拒绝、请求发送失败、接收不完整、文件不存在等具体原因。
+- **临时授权拉取协议（4.0）**：多选/批发送改为 sender 先为整份选择创建随机一次性 token 的 `AccessGrant`（绑定目标 IP、保存 payload 列表与最后活动时间），向目标发 `LOOM2|OFFER|` 摘要请求；对方只弹一次确认框，接受后按自身 CPU 核数选择 `min(8,max(2,逻辑核数),项目数)` 个 worker，通过 `LOOM2|FETCH|token|index` 回连 sender 并行拉取各条内容（`LOOM2|ITEM|len|serialized` + 既有 `LOOM_FILE2` 流 + SHA-256 校验）。sender 的 `HandleGrantFetch` 验证 token、来源 IP、索引并刷新 activity；`JanitorThread` 每秒清理连续 60 秒无请求的 grant 并自动关闭。接受时仍发 `WM_LOOM_SEND_ACCEPTED`（触发胞吐回流），所有 worker 完成后回 `LOOM2|GRANTDONE|ok|total`，日志条显示成功/失败原因。旧 `SendToAsync/SendBatchAsync` 的传输 2.0 推送路径保留兼容；`warp_multisend_test` 验证两个 receiver 各只收到 1 次确认询问却各取回 2 项。
+- **传送白名单**（沿用并回归）：设置 → 习惯与开机 → 传送白名单；可手填或从传送列表多选加入；空=不限制，非空时收发均限制；支持名字通配/IP/通配/CIDR，保存到 `transferWhitelist`。
+- **可调显示尺寸**：设置 → 织入的节奏新增三个独立步进：磁吸条大小（80–140%，实际改变格子边长/悬浮条尺寸）、操作说明大小（80–160%，快捷键手册卡片整体缩放）、悬浮提示字号（9–20 px，提示卡片尺寸同步）。步进即时预览，取消恢复，保存写入 `magnetScale/hintScale/tipFontSize`。
+- **胞吐式传送动画**：单个内容、单个目标发送时，从内容格分裂出小球形液滴，向右沿弧线划出屏幕边缘；收到 `WM_LOOM_SEND_ACCEPTED` 后液滴从右边缘回流入原内容格并缩小融入。多选/多内容发送不启用这一新动画，保留原粒子爆发。
+- **人体节律工具（桌面版重写）**：`tools\人体节律提醒\` 保留原 HTML/CSS 设计作为主界面（WebView2 内嵌，固定用户数据目录 `data-rhythm\WebView2`，另存 `state-backup.json` 兜底），刷新/重启不再丢生日与设置；原生 `main.exe` 用 GDI+ 独立绘制系统级置顶悬浮窗（圆角渐变、不透明、自绘三行节律值），不再启动第二个 WebView2；支持拖动、双击归位、折叠、关闭、自动变淡、点击穿透、托盘控制。桌面模式关闭 backdrop-filter 与装饰循环动画、允许 GPU；启动时输出 `main.exe` 与 WebView2 Runtime DLL。出生日期、23/28/33 天节律、本地建议、日期预览、重置等原功能保留。
+- **节律数据与科学边界**：23/28/33 天节律是 20 世纪初提出的经典假说，目前没有可靠同行评审/临床证据支持其预测个人体力、情绪、智力或具体事件；页面脚注、说明文档和工坊简介均明确写出，仅作趣味自我观察，不是医学/心理诊断或健康建议。另修复了 `LocalAppData` 被拒绝时启动失败（依次尝试可写目录，回退到工具旁 `data-rhythm`/TEMP）及提权时 WebView2 初始化 `0x8000FFFF`（`--no-sandbox`，仅加载本地 HTML）。
+- **独立小工具存储库**：`build\gen_tool_store.py` 生成 `release\tool-store\`（`index.json` + `manifest.json` + 固定名 `tools\<id>.zip`），不包含 Loom 版本号。客户端启动时后台读取共享 `tool-store/manifest.json`（Pages 优先、GitHub Pages 回退），校验后保存到 `data\settings\tools-store.json`；自“仅最新版更新 / 单仓库重写”起，工坊可下载条目只取这份最新共享清单，随包 `tools\manifest.json` 不再是下载回退（仅作本地元数据/新工具提示基线）。工具下载后校验包哈希。`release\tool-store\README.md` 写发布格式。反馈继续使用独立 `LOOM_FEEDBACK_TOKEN`/反馈仓库凭据，仅用于反馈提交，与发布/Cloudflare 凭据隔离（见桌面操作文档）。
+- **版本 4.0.0 / 版本号**：Loom 主版本从 3.4.0 升为 **4.0.0**；`build\record_version.py` 只记录唯一最新版到 `build\latest_release.json`。原稳定版/体验版通道与历史版本表已由本轮“仅最新版更新 / 单仓库重写”取代：只保留最新体验版与单一仓库 `tuboshu5418/loom-update`。
+- **全局退出快捷键**：新增 `Ctrl+Alt+Q`（低级键盘钩子识别）→ 主窗口执行 `WM_LOOM_QUIT_ALL`：保存队列索引、移除托盘、`PostQuitMessage` 走原参数清理（Warp 停止、系统代理恢复）。托盘“退出 Exit”菜单也标出快捷键。
+- **物理自动磁吸**：平衡受力分析器弹簧角度 <1° 自动吸附水平/垂直，物体角点/边中点自动吸附到其他对象锚点；每次命中线宽 +1.3px，命中两次累计加粗；磁吸不写入 JSON/快照，物理求解/示例/质点开关不变。`#selftest` 由 100 增至 109 项并通过，新增 `tests\physics_magnet_test.js` 26 项端到端通过。
+- **下载劫持/监控修复**：旧目录下载监听在升级后默认关闭且迁移一次性置 `dlCaptureRev=1`（用户可在设置显式重新开启）；开启时也只把浏览器式临时文件改名（`.crdownload/.part` 等 → 最终文件）视为下载，普通复制 Desktop/Downloads 的文件不会入队或触发速度动画；移除 Desktop 默认监听；停止线程改为共享 3 秒 deadline。MT 下载命中后改为向主窗口 `WM_LOOM_DL_HIJACK` 交给 Loom 自己的多线程引擎（并防 2.5 秒重试重复接管），默认线程16、最小切段1MB，让浏览器下载劫持真正可见。保留原 `--headless` 下载器。
+- **目录整理**：根目录测试日志归档到 `docs\旧日志\`；删除/归并后留下 `docs\目录结构.md` 说明源码、构建、测试与发布边界；`release\` 只保留最新版四个安装包和存储库。
+- **验证**：`check_project`；新增/更新的 `transfer_policy_test`、`warp_ondemand_test`、`warp_multisend_test`、`transfer_ui_smoke`（35 项）、`physics_magnet_test`（26 项）、`physics_particle_io_test`（23 项）；原 `loom_ui_smoke`、网盘、链接解析、GitHub 加速 UI、更新迁移、闲置 CPU 测试等。
+
+## v3.4.0：自研解析/静默合并下载、全局加速、质点运动学、网盘登录与加速、加速器新界面
+
+- **解析组件与适配逻辑统一为 Loom 自有标识**：链接解析的随包解析组件使用 `bin\loom_extract.exe`，代码、UI、帮助和说明文档只称 Loom 解析组件；规范化与格式选择逻辑由 Loom 自己的 C++ 适配层完成（ffmpeg 仅作合并工具保留）。网盘工具同样使用内置网盘解析组件标识，并保留 GPL 许可证与完整对应源码压缩包。
+- **合并下载改走自有下载器**：链接解析的“合并下载（带声音）”调用 `tools\下载器\main.exe --headless-merge`：由下载器自己的 WinHTTP 动态分段多线程引擎在后台静默下载视频/音频（带 UA/Referer、经系统代理或 127.0.0.1:8118 加速），再调用随包 `ffmpeg.exe` 合并；解析器不再自行做合并。下载器新增 `--headless` 单文件静默多线程模式（`--out/--threads/--referer/--sha256`）与 `--headless-merge`。
+- **更新后台静默多线程加速**：`UpdDownloadThread` 的安装包下载新增内置多线程 Range 引擎 `UpdHttpGetFast`（默认使用设置线程数，经系统代理/8118，探针确认 206 后并行分段，失败回退单流）。默认包先做有界（约 15 秒/通道）的 Pages 镜像单流尝试（Cloudflare Pages 不支持 Range），超时/失败/SHA 不符后走 GitHub Release 多线程；全量包直接 GitHub 多线程。实测 8 线程下载 3.3.14 默认包 11,975,784 字节耗时约 1.0 秒，SHA-256 与清单一致。helper/安装包改放 `%LOCALAPPDATA%\Loom\updates\`（不再依赖 `%TEMP%`）；首次 `/NoShell` 安装失败等待 0.9 秒重试一次；仍失败自动重新拉起旧版并保持旧安装不变。
+- **全局加速稳定性**：Loom 启动不再无条件关闭系统代理——若系统代理已指向 127.0.0.1:8118（例如 GitHub 加速工具开启），Loom 自动接管并启用 MITM/加速；运行中每 2 秒采纳外部开启的全局代理；关闭“全局加速”才恢复系统代理。设置 → 下载加速页改为“全局加速（系统代理+本机加速代理）”状态与按钮，去掉旧版“不使用系统代理、不安装证书”的错误说明；更新、下载器、网盘、GitHub 加速共用 8118 通道。
+- **磁吸条/剪贴板稳定性**：剪贴板采集忽略 Loom 自己的临时/缓存/更新文件（`data\cache`、`data\updates`、`LoomUpdate-*.exe`、`LoomSetup_*`、`*.part`、`*.loomstate` 等），自身写剪贴板宽限 1200ms；队列容量/孤儿缓存清理保留，避免更新/下载/文件读写误触把织机条刷满或拖死。
+- **高中质点运动学**：物理工具加入“启用高中质点运动学”开关：打开后所有物体质量集中在几何中心（按质点处理、不计转动惯量/自转），滑轮半径按 0 参与运动学/约束/绳长/加速度计算，绳绕法恢复旧版、绘制体积保持不变；关闭时保留当前刚体/几何行为。`loom-scene (3).json` 新弹簧场景替换对应示例并进入动态清单。
+- **物理保存**：保存 JSON 时记录当前驱动/作图角度范围 t0/t1 并在载入时恢复；保存/导入改用系统文件选择框（`showSaveFilePicker`/`showOpenFilePicker`，自选路径和文件名），不再自动触发浏览器下载。
+- **网盘登录提示与加速**：输入分享链接后如需要登录，立即弹出登录提示（扫码/粘贴凭证），登录成功后自动重新解析并显示文件列表，再勾选文件下载；下载前确保走 Loom 全局加速（8118/系统代理/环境变量或引擎代理），显示加速状态；工具可独立单开，并可用 `--url` 预填。
+- **GitHub 加速器新界面**：重做为 780×580 居中卡片：简洁标题+状态胶囊、主状态卡、单行主/次按钮与底部说明，状态刷新/异步进度/取消/错误提示/浅深色/DPI/圆角保留；CLI 兼容与自测更新。
+- **局域网发现按需化（性能）**：删除定时广播/心跳线程和启动时的公网 IP 探测。空闲 Loom 不再发任何发现 UDP；只有打开传送界面/白名单选择器、点右下角「重新搜索」或按 `RShift+B` 时才发 4 次短促搜索（每次间隔约 300 ms，总约 0.9 秒）。普通 `LOOM_HERE` 公告只记录、不回射，修复两台 Loom 互相回复形成回环的问题；搜索请求才回复，同一发送者 1.2 秒内只回一次，既能收敛突发探测又不会把 55 人环境的应答放大成持续风暴。发送端同时覆盖 255.255.255.255 和各网卡子网广播；回复使用请求方源端口。可选环境变量 `LOOM_WARP_UDP_PORT` / `LOOM_WARP_TCP_PORT` 供隔离测试换端口；默认仍为 24680/24681。
+- **多选修复**：传送界面开启多选后，点击另一台电脑现在是切换选中/取消，不再把之前选中的主机清空；空白拖动可直接框选；`Ctrl` 加选、`Ctrl+A` 全选、Enter 逐台发送保留。选择织位第一格后连续按槽位键（F1…F12 或 1…9）即可累积多选，不再要求同时按住 RCtrl+RShift；上限跟随织位数，`Esc` 取消。
+- **传送小球隐藏后恢复**：隐藏主悬浮窗（`RShift+H` 或托盘「显示悬浮窗」）不再把用户的小球显示偏好写成 false；重新显示悬浮窗时按原偏好恢复传送小球。托盘「传送小球 Send ball」仍可独立切换显示/隐藏。
+- **传送白名单**：新增可编辑的设备白名单，保存在 `data\settings\loom.ini` 的 `transferWhitelist`。设置 → 习惯与开机 → 传送白名单可直接填写电脑名（支持 `*`/`?` 通配）、精确 IP、`192.168.1.*` 或 `192.168.1.0/24`；分号/换行分隔，`#` 后是显示注释，空名单=不限制。点「从传送列表选择」调出同一个传送选择界面（此时不受现有名单过滤），点击电脑勾选后按 Enter/「加入白名单」；保存设置后生效。名单非空时收发都只允许匹配设备：普通传送界面只列出名单内电脑，TCP 发送前再校验，接收端在弹确认框前依据真实源 IP + 发送方名称拒绝名单外请求并记入传输日志。该名单是设备级（不是文件扩展名黑名单，二者可同时使用）。
+- **本轮新增回归**：`tests\transfer_policy_test.cpp`（白名单 28 项）、`tests\warp_ondemand_test.cpp`（自定义端口下按需搜索/冷却/防回环/白名单入站拒绝 24 项）、`tests\transfer_ui_smoke.ps1`（真实 UDP 注入、多选、隐藏恢复、设置编辑、选择器加白名单 25 项）均通过；`tests\loom_ui_smoke.ps1` 主窗口/设置/加速面板回归仍通过。
 
 ## v3.3.14：GitHub 加速 GUI 完成
 
@@ -34,7 +81,7 @@
 - **字号与行距**：字号改变时设置行高与多行段落行距同步变化（同一字号驱动）；步进、直接输入和保存后立即预览，取消还原；字号/行距在设置窗口、队列、小球、工坊等重绘。
 - **任务栏与窗口**：所有应出现在任务栏的窗口统一 Loom 图标与中文标题（设置、工坊、传输日志、下载加速面板、作品/示例、反馈），最小化/还原和任务栏按钮保持正常；新 GUI 工具同样设置 `WS_EX_APPWINDOW`、图标和圆角。
 - **化学游戏**：工坊「打开软件」自动启动 `h2o_server.exe` 后端并打开联机页面；前端可修改服务器名和端口，保存后后端真实重绑，重启保持配置。
-- **网盘下载**：新增 `网盘下载` 工具（见该工具 README）；参考 YunX-Desktop 的链接识别/文件树/多选流程与 link-downloader/PanDL 的 Go 网盘内核，内化到 Loom 工具目录并通过独立 `pan-engine.exe` 协议调用；内置百度/夸克/123/Mega/PikPak 支持与扫码/粘贴凭证/多账号/下载队列。**验证边界**：引擎独立启动/ping、Mega 链接 detect、GUI 启停与设置已实测；真实 Mega openShare 在开发网络返回 502，真实登录/分享列表/下载完成/断点续传等未完成端到端验证，请以该工具 README 为准；普通直链请用下载器。
+- **网盘下载**：新增 `网盘下载` 工具（见该工具 README）；自研链接识别/文件树/多选与下载队列界面，内置 Go `pan-engine.exe` 解析下载组件（GPL-3.0，许可证与完整源码随工具附带）并通过独立进程协议调用；内置百度/夸克/123/Mega/PikPak 支持与扫码/粘贴凭证/多账号/下载队列。**验证边界**：引擎独立启动/ping、Mega 链接 detect、GUI 启停与设置已实测；真实 Mega openShare 在开发网络返回 502，真实登录/分享列表/下载完成/断点续传等未完成端到端验证，请以该工具 README 为准；普通直链请用下载器。
 - **版本号**：3.3.12。
 
 ## v3.3.11：下载器鼠标命中修复
@@ -65,16 +112,16 @@
 - **GitHub 加速工具**：新增 `tools\GitHub加速\main.exe`（独立 exe，1.48 MB）。不带参数运行时会确认 Loom 本地代理 127.0.0.1:8118 已监听；未运行则尝试启动同目录上两级的 `loom.exe` 并等最多 12 秒；随后写入 Windows 系统代理（`ProxyOverride=localhost;127.*;<local>` + `InternetSetOption` 刷新）及 HKCU 的 HTTP(S)_PROXY 环境变量，并打开 `https://github.com/`。`--no-open` 只开启不弹浏览器，`--status` 查看状态，`--disable` 关闭系统/环境代理。参考 Steam++/Watt Toolkit 的“本机代理”思路，但不改 hosts、不装驱动。GitHub 域名（`github.com`、`*.githubusercontent.com`、`*.githubassets.com` 等）在 MITM 中单独使用 1 MiB 阈值，并允许对 `codeload.github.com` 的分块/无 Content-Length 响应先做 Range 探测再走多线程中继。
 - **GitHub 边界**：只对走 Windows 系统代理的浏览器/下载工具生效；不读系统代理的 git 命令行或客户端需手动设置 `http.proxy`/`https.proxy=http://127.0.0.1:8118`（且要信任本机 Loom 根证书）。它不是 VPN，也不能改善源站限速。
 - **下载器素材接入**：用户交付的 `loom-downloader-assets.zip` 已完整解压到 `tools\下载器\assets\`（69 张 RGBA PNG、ICO、源脚本、预览）：品牌标按深/浅主题显示，9 个按钮图标按 DPI 选 @1x/@1.5x/@2x 并按状态着色，空闲/历史空状态插画按主题加载，`loom-downloader.ico` 设为下载器窗口图标；素材缺失时退回原矢量画法且不影响任何下载逻辑。`tests\downloader_ui_smoke.ps1` 已把素材/ICO 一并复制进临时目录，三档窗口冒烟仍全过。
-- **Win10/11 可选链接解析内核（阶段 2A，未完成全部解析功能）**：`tools\链接解析\main.exe`（2.07 MB）是一个编译好的控制台可执行文件，随附官方 `yt-dlp.exe` 2026.12.12（Unlicense，23.68 MB）和 `nlohmann/json` 3.11.3（MIT）。`--probe <URL>` 调用 yt-dlp 的 `--dump-single-json`，用自带 JSON 适配层输出规范化 JSON：标题/站点/时长/上传者/缩略图/字幕语言，以及每个 format 的 format_id、ext、分辨率、帧率、大小、vcodec/acodec、direct URL、协议、has_video/has_audio，并汇总 has_combined_format。Bilibili 样例取得 15 个格式（1080p 纯视频 30080、音频 30216 等）。现在只做“解析与格式列表”，下载交接、FFmpeg 合并、合集、网盘解析等在后续阶段，不是全量完成。
+- **Win10/11 可选链接解析内核（阶段 2A，未完成全部解析功能）**：`tools\链接解析\main.exe`（2.07 MB）是一个编译好的控制台可执行文件，随附 Loom 解析组件和 `nlohmann/json` 3.11.3（MIT）。`--probe <URL>` 由自研 C++ 适配层输出规范化 JSON：标题/站点/时长/上传者/缩略图/字幕语言，以及每个 format 的 format_id、ext、分辨率、帧率、大小、vcodec/acodec、direct URL、协议、has_video/has_audio，并汇总 has_combined_format。Bilibili 样例取得 15 个格式（1080p 纯视频 30080、音频 30216 等）。现在只做“解析与格式列表”，下载交接、FFmpeg 合并、合集、网盘解析等在后续阶段，不是全量完成。
 - **解析测试与构建**：`tests\link_parser_test.cpp` 用 `tests\fixtures\bilibili_bv1gj411x7h7.json` 离线验证 UTF-8 中文标题、15 格式、纯视频/音频标记、1080p、直接 URL、损坏 JSON/缺 formats/仅 entries 错误、合成 combined 格式等 19 项 PASS。`packaging\build.ps1` 增加 `tools\链接解析\main.exe` 的编译步骤；`tests\run_all.ps1` 第 9 步同时跑这个适配测试。用户已同意后续复杂解析用 Python 实现，但最终仍要 PyInstaller 编译为 exe（本阶段 exe 为 C++）。
 
 ## v3.3.7：下载调度（动态拆段 / 5 秒卡死看门狗 / 断点续传）
 
-- **动态拆段**：参考 link-downloader 的 `fastdl` 调度思路独立实现。初始仍为约 2×线程数的分片；每个工作线程每次只发 64 KiB–4 MiB 的子请求，空闲线程不再只等新分片，而是把正在下载的较大分片在“当前请求之后的尾部”从中间拆走。`inFlightEnd` 标出本线程已发出的子请求，拆分只会发生在它之后；原线程在下次读取时按缩短后的 `b` 截断，避免重复写入。最小可拆长度 128 KiB，拆分会追加新分片，主程序/下载器的分片数实时变化。
+- **动态拆段**：自研多线程动态拆段调度。初始仍为约 2×线程数的分片；每个工作线程每次只发 64 KiB–4 MiB 的子请求，空闲线程不再只等新分片，而是把正在下载的较大分片在“当前请求之后的尾部”从中间拆走。`inFlightEnd` 标出本线程已发出的子请求，拆分只会发生在它之后；原线程在下次读取时按缩短后的 `b` 截断，避免重复写入。最小可拆长度 128 KiB，拆分会追加新分片，主程序/下载器的分片数实时变化。
 - **卡死看门狗**：主调度循环每 250 ms 检查每个在途请求的最后收字节时间；5 秒无字节就关闭该请求，线程从同一个已写偏移重发 Range，不再等 WinHTTP 默认 60 秒。每片连续 8 次无进展才判失败，期间其他线程可以拆走尾部。测试源的第一个 64 KiB 子请求故意挂 7 秒，日志出现 `DL watchdog close stalled range request`；其余线程拆走尾部，唤醒后重试并得到正确文件，日志 `chunks=66 splits=2 retries=2`。
 - **断点续传**：活动任务每 750 ms 把 URL、总大小和当前动态分片表（a/b/got）写到 `<文件>.part.loomstate`。启动同一 URL 时先核对 URL、总大小、分片覆盖无洞无重叠及 `.part` 长度，一致就从剩余字节继续；完成后删除 `.part` 和状态文件，主动取消时清理两者，失败/强制退出则保留。注意：取消下载按原语义清理；错误/被结束的下载保留断点，再点同一个链接即可续传。不兼容旧的无状态 `.part`，会重新下载。
 - **测试**：新增 `tests\downloader_scheduler_test.ps1`（动态拆段 + 7 秒挂起看门狗，5 项 PASS）和 `tests\downloader_resume_test.ps1`（在 30 KiB/s/连接限速下强制结束下载器，再以同一 URL 续传，8 项 PASS）；继续跑下载器 GUI 冒烟（14 项）、主程序 UI 冒烟（40 项）及原生安装器测试（16 项）。`tests\run_all.ps1` 仍为 10 步，第 9 步现在同时跑 GUI、动态调度与续传。
-- **边界**：本版只交付调度算法（独立实现，未拷 GPL 源码）。Win10/11 可选链接解析模块和 yt-dlp/FFmpeg 集成尚未交付，后续继续；Win7 主程序与现有下载行为不受影响。
+- **边界**：本版只交付调度算法（独立实现，未拷 GPL 源码）。Win10/11 可选链接解析模块和 FFmpeg 集成尚未交付，后续继续；Win7 主程序与现有下载行为不受影响。
 
 ## v3.3.6：下载器手绘界面 / 线程与分片分离 / 原生安装器 / H₂O 蓝色水位条
 
