@@ -90,7 +90,7 @@
       "package": "full",
       "entry": "main.exe",
       "zip": "tools/link-parser.zip",
-      "url": "https://tuboshu5418.github.io/loom-update/tool-store/tools/link-parser.zip",
+      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.0.0/Loom-Tool-link-parser-4.0.0.zip",
       "zip_sha256": "6e6f4cfb721e6e4dc255257a4dd99247c28baf1c21bc9921a9f919eb01d1c6c6",
       "zip_size": 62920668,
       "hidden": false
