@@ -2,6 +2,34 @@
 
 本文件按“改了什么、如何验证、边界在哪里”记录这一轮集中修改。历史源码的只读备份位于 `_baseline_src\`（开发用，不进入安装包）。
 
+## v4.0.1：课堂低占用模式、节律悬浮窗建议开关、劫持回写原路径
+
+### 课堂/低占用模式（云课堂机房专项）
+
+- **背景**：2 核 2 GB 云课堂虚拟机（约 55 台共享宿主）上运行时出现整体卡顿（视频掉帧）。排查结论：空闲时所有窗口级定时器与后台线程本就按“变化才重绘”门控（`tests\idle_perf_test.ps1` 的空闲单核 <5% 断言保持）；主要放大项是无 GPU 虚拟机上 GDI+ 软渲染在动画期的 45 fps 全量重绘与高频定时器叠加。网络侧复核：主机发现仍为按需突发（仅打开投梭/重搜索时 4 包），应答有冷却合并，不存在周期广播风暴；磁盘/后台无新增常驻写盘。
+- **新增 `lowProfile` 设置**（`loom.ini` 的 `lowProfile`，默认 `-1`）：`-1` 自动——检测到**远程会话**（`GetSystemMetrics(SM_REMOTESESSION)`）或**物理内存 ≤3 GB** 时自动启用；`1` 强制开、`0` 强制关。设置 → 织入的节奏新增“课堂低占用模式”按钮，点击循环 自动→开→关。
+- **启用后的行为**（功能完全不变，只削动画开销）：动画帧率封顶 20 fps（`AnimFps()` 统一取代所有 `1000/(fps)` 定时器）；主窗空闲定时器 200→400 ms、悬停热态 33→66 ms；投梭网格空闲轮询 1.5→3 s、搜索突发 300→600 ms；磁吸条空闲帧定时器 250→400 ms；粒子动画每片粒子数裁剪到 ≤10。
+- **验证**：GCC 14 交叉编译 0 error 0 warning（与 TDM-GCC 4.9.2 产物兼容）；改动点集中在定时器取值与粒子计数，未触碰绘制/传输逻辑。
+
+### 节律工具（HTML 与 EXE 双保留；悬浮窗“今日建议”开关）
+
+- **入口顺序**：工坊按 `main.exe → index.html → 子目录/index.html` 选择入口，有 EXE 优先开 EXE，EXE 删除或不可用时回退 HTML——HTML 与 EXE 双保留。
+- **悬浮窗新增“今日建议”行**：设置页新增“悬浮窗显示建议”开关（`floatTip`，默认开，`rhythm-core.js::sanitizeSettings` 清洗）；桌面悬浮窗在三条节律下方显示当天 |值| 最突出节律的一句建议（与页面同一建议池/轮换规则，`app.js::getState` 新增 `tip` 字段）。悬浮窗标题栏新增「语」气泡按钮，点击即时开/关建议行（回写 HTML 设置并持久化）；行高随显隐自动伸缩，位置记忆不受影响。
+- **悬浮窗小修**：`TlsEnd`/粒子绘制无关项不动；`NativeFloatForm` 布局随建议行显隐重算，折叠态不显示建议。
+- **编译**：`main.exe` 由 `.NET Framework 4 csc.exe` 构建（`build\rhythm_desktop\build.ps1`，`packaging\build.ps1` 会自动调用）；本轮源码补丁需在你机器上跑一次“一键打包”重建 `main.exe` 后随 `rhythm.zip` 发布。
+
+### 下载劫持回写原路径
+
+- **旧行为**：MITM 劫持的 Loom 副本固定落 `%USERPROFILE%\Downloads`（不可写才回退），浏览器自己的文件在原路径——两个落点。
+- **新行为**：`loom_dlmon` 新增“最近活跃下载”证据（目录 + 由 `.crdownload/.part` 还原的最终文件名，30 秒有效）；`DlDirAndName` 候选目录改为 **`LOOM_DL_DIR` 环境变量 > dlmon 证据目录（原路径）> Downloads > …**；URL/响应头推不出真实文件名时沿用浏览器正在写的文件名。劫持开启但“下载捕获”关闭时，dlmon 以**仅证据模式**运行（`Dlmon::EnsureEvidenceWatch`，不向 UI 投递捕获、不入队）；劫持关闭且捕获关闭时随之停止。浏览器自身文件仍按浏览器行为落原路径，Loom 副本现在也落在同一个目录、同名，不再另造第二落点。
+- **验证**：GCC 14 交叉编译 0 error 0 warning；线程安全（证据记录与读取均在 dlmon 临界区内）。
+
+### 其他
+
+- 版本号统一升至 **4.0.1**（main.cpp/loom_private.h/loom.dev/安装器/打包脚本/物理工具页）。
+- `loom_drag.cpp` 对 COM 类 `delete this` 局部关闭 `-Wdelete-non-virtual-dtor`（不改 vtable 布局）；`loom_protocol.cpp` 修正两行易误读缩进；`loom_mitm.cpp` `TlsEnd` 构造补零 `ctx/cred`；`main.cpp`/`loom_mitm.cpp` 死代码标注 `__attribute__((unused))`；`main.cpp`/`loom_shuttle.cpp` 显式 `#include <process.h>`（GCC 14 需要）。
+- 安卓端同步：`loom-android` 的解析几何绘制器资产更新为与 Windows 端一致的最新版；安卓源码树随本轮归档为最新基线。
+
 ## v4.0.0：低占用局域网发现、稳定多选与实时投梭日志、可调显示尺寸、胞吐动画、节律工具、物理磁吸、独立工具库
 
 ### 仅最新版更新 / 单仓库重写（本轮）
