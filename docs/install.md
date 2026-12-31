@@ -117,9 +117,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\package.ps1 -NoR
 
 ## 问题反馈与上传 GitHub
 
-- 设置 → 关于 → 「问题反馈」：填写用户名和内容，点「上传反馈」会把反馈按用户名分段追加到 GitHub 仓库 `tuboshu5418/loom-feedback` 的 `feedback.txt`（A、B 是不同的用户名，不是固定字段）；点「仅保存草稿」只写本地。
-- 本地同时写 `data\feedback\feedback.txt`（历史）与 `data\feedback\draft.txt`（待上传）。上传失败（无网络/凭据）会提示“暂时保存，稍后上传”；设置 → 关于 → 「上传反馈草稿」可重试，成功后清空草稿。
-- 上传凭据只存在本机（不写入安装包/仓库）：`LOOM_FEEDBACK_TOKEN` 环境变量、`%LOCALAPPDATA%\Loom\feedback_token.txt` 或 `data\settings\feedback_token.txt`。仓库页面：<https://github.com/tuboshu5418/loom-feedback/blob/main/feedback.txt>。
+- 设置 → 关于 → 「问题反馈」：需填写**真实姓名**、**联系方式**（微信/QQ/邮箱/手机）和反馈正文；点「上传反馈」提交，点「仅保存草稿」只写本地。
+- **隐私拆分**：姓名和联系方式只写入私密仓库 `tuboshu5418/loom-feedback-private/contacts.txt`（`userID<TAB>姓名<TAB>联系方式<TAB>版本<TAB>更新时间`）；公开仓库 `tuboshu5418/loom-feedback/feedback/4.0.1.txt` 只收到 `userID:\n正文` 格式的条目，**不含姓名和联系方式**。
+- 第一次上传自动分配内部序号 `userID = U0001、U0002…`，保存在本地 `data\feedback\profile.txt`；旧版 `feedback.txt` 仅保留为历史只读，不再写入。
+- 本地同时写 `data\feedback\feedback.txt`（历史）与 `data\feedback\draft.txt`（待上传）。上传失败（无网络/凭据）会提示“暂时保存，稍后上传”；设置 → 关于 → 「上传反馈草稿」可重试，成功后清空草稿。队列与反馈草稿互不混用。
+- 上传凭据只存在本机（不写入安装包/仓库）：`LOOM_FEEDBACK_TOKEN` 环境变量、`%LOCALAPPDATA%\Loom\feedback_token.txt` 或 `data\settings\feedback_token.txt`。权限与两个仓库配置见 `docs\反馈密钥配置.md`。
 
 ## 剪贴板缓存
 
