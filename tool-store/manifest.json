@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "store": "loom-update-tool-store",
-  "updated": "2026-12-27",
+  "updated": "2026-12-31",
   "base": "https://tuboshu5418.github.io/loom-update/tool-store",
   "note": "tuboshu5418/loom-update 的共享工具存储库（最新版模型）：不带 Loom 版本号；请读取 index.json，按 zip_sha256 校验后安装到 tools/<dir>。",
   "tools": [
@@ -90,7 +90,7 @@
       "package": "full",
       "entry": "main.exe",
       "zip": "tools/link-parser.zip",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.0.0/Loom-Tool-link-parser-4.0.1.zip",
+      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.0.1/Loom-Tool-link-parser-4.0.1.zip",
       "zip_sha256": "39d76c7c5ceb1fd37a096a2beab8703d23fdefe21891910099e4ede3a1b3d5ea",
       "zip_size": 62920668,
       "hidden": false
