@@ -169,3 +169,15 @@ g++ -std=c++14 -O2 -finput-charset=UTF-8 -Iloom_windows tests\blacklist_test.cpp
 - **物理工具磁吸**：平衡受力分析器里拖动弹簧端点时，与水平/垂直夹角 <1° 会吸附并加粗；拖动物体角点/边中点可吸附到其它对象的角点/边中点，每命中一次线宽 +1.3px（可叠加两次）。原求解、JSON 保存、质点开关不变；`#selftest` 109/109。
 - **共享工具存储库**：`https://tuboshu5418.github.io/loom-update/tool-store/manifest.json`（与 `index.json` 相同，镜像也在 Pages 的 `tool-store/`）是唯一工具下载清单。客户端每次启动后台先取 Cloudflare Pages、失败回退 GitHub Pages，解析校验后原子写入 `data\settings\tools-store.json`；工坊可下载条目只来自这份最新清单（失败时使用上次成功缓存），旧 `tools.json` 与随包 `tools\manifest.json` 不再是下载回退。发布新工具只需更新 `tuboshu5418/loom-update` 的 `tool-store/`，不需要重发 Loom 安装包。反馈密钥只用 `LOOM_FEEDBACK_TOKEN` / 本机 `feedback_token.txt` 写入 `loom-feedback` 仓库，不能用于发布。
 - **仅最新版**：当前 4.0.0 是唯一最新体验版；不再有 stable 概念或旧版本索引。更新只读 `latest.txt`；`security_minimum` 仍会在低于安全最低版本时强制升级到最新版。发布与清理步骤见 `docs\发布与自动更新.md`。
+
+## Loom 4.2.0 外观与下载设置补充
+- **反馈开箱可用（4.2.0）**：安装包/便携包/源码包/编译包的 `data\settings\feedback_token.txt` 均内置同一把**低权限**反馈密钥（仅反馈仓库可写、永久有效）；用户无需手填。凭据仍是本机可替换文件：`LOOM_FEEDBACK_TOKEN` 环境变量或 `%LOCALAPPDATA%\Loom\feedback_token.txt` 优先于随包文件（见 `feedback_token()` 读取顺序）。
+
+- **主题**：设置 → 外观 现在有 5 张主题卡：跟随系统 / 浅色 / 深色 / **液态玻璃·深** / **液态玻璃·浅**（后两张为实验性主题，默认不启用）。液态玻璃是 GDI+ 绘制的圆角玻璃高光/色彩池效果，低占用模式会自动减弱；点选即时预览，保存写入 `theme`（3=深色玻璃，4=浅色玻璃），取消回滚。
+- **字体与主题页**（设置左侧第 9 项“字体”）：主题色（强调色）自动 + 5 预设 + 自定义取色器（`themeAccent`）；正文/次要/标题字体色各自可改或恢复自动（`fontColorInk/fontColorMeta/fontColorTitle`）；文字描边（`textOutline`：自动/开/关）；分层字号（`fontTitlePct/fontMetaPct/fontSmallPct`，70–160%，默认 100）。所有修改即时预览，保存后生效，取消恢复。
+- **文字描边说明**：自动模式**只给透明提示卡**（鼠标悬浮提示、快捷键手册）加 1px 对比色描边，因为这些卡片浮在任意窗口上；其它设置/队列/卡片有实心背景，不描边。若选择“开”，所有界面文字强制描边；选“关”全部关闭。
+- **分层字号**：标题层（设计 px ≥14）、正文层（10–13，跟随外观页的“界面字号”）、辅助层（=9）、小字层（≤8）四层；后三层各有独立百分比步进（70–160%，步进 5）。默认 100% 与旧版像素一致；每层测量/行距/省略号随实际字号同步。
+- **加速白名单**：设置 → 辅助多线程下载 底部“加速白名单”输入框（`accelWhitelist`）。规则分号/换行分隔：`exe:myclient.exe` 放行进程；`host:example.com`、`*.example.com` 放行主机；`!exe:foo.exe`、`!host:bad.com` 拒绝（优先）；`*` 全部放行；留空 = 内置浏览器/下载器/网盘默认名单。保存即调用 `Mitm_SetWhitelist` 生效。
+- **设置窗口拖动**：设置窗口标题栏空白区按住可拖动；按钮、滑块、输入框不受影响；窗口大小与位置在关闭时保存。
+- **网盘下载登录态**：目前为已知问题——扫码/粘贴凭证后仍可能提示需要登录或下载失败；工具内与说明已加“临时备注”，可重试或先用浏览器登录。功能本身待后续修复。
+

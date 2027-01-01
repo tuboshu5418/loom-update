@@ -1,6 +1,19 @@
-# Loom 织机 v4.1.0 / 传输协议 2.0 · 变更说明
+# Loom 织机 v4.2.0 / 传输协议 2.0 · 变更说明
 
 本文件按“改了什么、如何验证、边界在哪里”记录这一轮集中修改。历史源码的只读备份位于 `_baseline_src\`（开发用，不进入安装包）。
+
+## v4.2.0：加速白名单 UI、实验性液态玻璃主题（深/浅）、主题色与字体系统
+
+- **加速白名单进入设置**：设置 → 辅助多线程下载 页新增“加速白名单”输入框（`accelWhitelist`），支持 `exe:myclient.exe` 放行进程、`host:example.com` / `*.example.com` 放行主机、`!exe:` / `!host:` 拒绝（优先）、`*` 全部；空=内置默认。保存即写入 `Mitm_SetWhitelist` 生效，重开设置与重启后保留，恢复默认清空。实现位于 `main.cpp`（页 4 字段 SK_FIELD id=6 + 启动/保存/开启加速同步）与既有 `loom_mitm.cpp` 白名单后端。
+- **网盘登录态临时备注**：网盘下载工具顶部提示条、登录弹窗、账号面板、README/Explanation/Function 统一写明“登录态获取暂不稳定……正在排查，可重试扫码/粘贴凭证或先用浏览器登录”；不声称已修复，不改登录协议。
+- **液态玻璃实验主题（深/浅）**：主题卡扩为 5 张——跟随系统 / 浅色 / 深色 / 液态玻璃·深 / 液态玻璃·浅。`loom_glass.h` 的 GDI+ 玻璃层（圆角渐变底、色彩池、高光、描边）通过 `UiRound/UiRoundGrad` 接入全部卡片/磁贴/窗口；`THEME_GLASS=3` 与 `THEME_GLASS_LIGHT=4`；低占用模式强度降到 45%；无新增定时器。浅色玻璃使用独立浅蓝白调色板，深色玻璃使用深蓝黑高对比调色板。
+- **主题色**：设置新页“字体与主题”（第 9 页）提供强调色：自动 + 5 个预设（靛蓝/青绿/琥珀/樱粉/紫罗兰）+ 系统取色器“自定义…”。`themeAccent`（COLORREF，-1 自动）保存 INI；`ApplyThemeCustomization` 按主题明暗校正亮度并派生 `accentBg/accentInk/accentSoft/accentLine/sel/selLine/title`；玻璃主题色彩池随主题色联动。
+- **字体颜色**：正文 / 次要 / 标题三色可分别取色（默认自动跟随主题），写入 `fontColorInk/fontColorMeta/fontColorTitle`；自动校正亮度保证可读；可一键“恢复自动”。危险/成功等语义色不受影响。
+- **文字描边（仅提示）**：新增 `textOutline`（0 自动 / 1 开 / 2 关）。自动模式只给**透明提示卡**（悬浮提示 LoomTip、快捷键手册 LoomHint）加 1px 对比色 halo；普通卡片/磁贴等有实心背景的文字不描边；开=所有 `UiText` 文字强制描边，关=全部关闭。描边基于文字亮度自动选黑/白 halo。
+- **分层字号**：`fontTitlePct / fontMetaPct / fontSmallPct`（70–160%，默认 100）三档可独立步进；`UiFont` 统一映射：标题层（设计 px ≥14）× 标题比例，正文层（10–13）继续跟随界面字号，辅助层（=9）× 辅助比例，小字层（≤8）× 小字比例；`UiLineSpacingPx`/测量/省略号随 `UiFont` 自动跟随。默认 100% 时像素与 4.1.0 完全一致。
+- **设置窗口拖动**：设置窗口标题栏空白区按住可拖动（手动捕获 + 客户区坐标换算），不吞掉关闭/最小化/最大化按钮和标题栏热区；松开后大小不变，位置随关闭保存恢复。
+- **低权限反馈密钥随全部产物分发**：新建 GitHub fine-grained token「Loom Feedback Client (low-priv)」——**永久有效（No expiration）**、仅授权 `tuboshu5418/loom-feedback` 与 `tuboshu5418/loom-feedback-private` 两个仓库、仅 Contents: Read and write（Metadata 自动只读）；实测可写公开反馈与私密联系表、对 `loom-update` 写入返回 403（不能发布/改更新）。`build\secrets\feedback_token.txt` 为唯一来源（不提交），`packaging\package.ps1` 将其注入 Setup/Portable（全量+默认）与编译结果包的 `data\settings\feedback_token.txt`，`make_extra_zips.ps1` 注入源码包 `loom_windows\data\settings\feedback_token.txt`；`release_zips_test.ps1` 对这唯一文件放行并核对一致，其它 token 规则保持。
+- **验证**：`tests/appearance_ui_smoke.ps1`（新，41 项 PASS：白名单保存/重开/MITM 同步、5 主题取消回滚/保存/落盘、深浅玻璃、主题色、描边三态、三层字号像素变化与持久化、恢复默认、标题栏拖动与按钮可用）；`loom_ui_smoke.ps1`（56 PASS）；`check_project`、`release_zips_test`、物理三套 Node 测试、反馈 smoke 等保持通过。截图：`build/shot_page0_glass.png`、`build/shot_page0_glass_light.png`、`build/shot_page8_glass.png`、`build/shot_page4_white.png`。
 
 ## v4.1.0：下载中转与白名单、传送组合键与免等待、工具修复、H2O 服务器 GUI
 

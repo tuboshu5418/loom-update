@@ -5,50 +5,50 @@
   "updated": "2027-01-01",
   "tool_store": "https://tuboshu5418.github.io/loom-update/tool-store/manifest.json",
   "latest": {
-    "version": "4.1.0",
+    "version": "4.2.0",
     "date": "2027-01-01",
-    "branch": "4.1",
+    "branch": "4.2",
     "channel": "experience",
     "security_minimum": "3.3.12",
-    "notes": "Loom 4.1.0：下载中转与白名单、传送组合键与免等待、工具修复、H2O 服务器 GUI、注释 BOM 清理",
+    "notes": "Loom 4.2.0：加速白名单进入设置、液态玻璃实验主题（深/浅）、主题色与字体系统（字体色/仅提示描边/可设分层字号）、设置窗口拖动、低权限反馈密钥随全部产物分发",
     "latest": true,
     "repo": "https://github.com/tuboshu5418/loom-update",
-    "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.1.0",
+    "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.2.0",
     "setup": {
-      "name": "Loom-Setup-4.1.0.exe",
-      "size": 91238985,
-      "sha256": "ca69b0ee663fbdf823025f94908231d414d4634f0fbb0684f6265beefcf2ec15",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.1.0/Loom-Setup-4.1.0.exe"
+      "name": "Loom-Setup-4.2.0.exe",
+      "size": 91252900,
+      "sha256": "d6d576f33dee78a8cd5c7374beaaa67683cc75557e87b6f97fe244fd48770514",
+      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Setup-4.2.0.exe"
     },
     "portable": {
-      "name": "Loom-Portable-4.1.0.zip",
-      "size": 89295750,
-      "sha256": "50b5a60930de07d73329dd0adc0f1ae17a2ac9187e25066633ca338d72e49b40",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.1.0/Loom-Portable-4.1.0.zip"
+      "name": "Loom-Portable-4.2.0.zip",
+      "size": 89309665,
+      "sha256": "e49be14150f37d0bfb5754e85aee9dfa694c4336b30c260bd25959f2a1e3e1fb",
+      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Portable-4.2.0.zip"
     },
     "setup_full": {
-      "name": "Loom-Setup-4.1.0.exe",
-      "size": 91238985,
-      "sha256": "ca69b0ee663fbdf823025f94908231d414d4634f0fbb0684f6265beefcf2ec15",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.1.0/Loom-Setup-4.1.0.exe"
+      "name": "Loom-Setup-4.2.0.exe",
+      "size": 91252900,
+      "sha256": "d6d576f33dee78a8cd5c7374beaaa67683cc75557e87b6f97fe244fd48770514",
+      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Setup-4.2.0.exe"
     },
     "portable_full": {
-      "name": "Loom-Portable-4.1.0.zip",
-      "size": 89295750,
-      "sha256": "50b5a60930de07d73329dd0adc0f1ae17a2ac9187e25066633ca338d72e49b40",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.1.0/Loom-Portable-4.1.0.zip"
+      "name": "Loom-Portable-4.2.0.zip",
+      "size": 89309665,
+      "sha256": "e49be14150f37d0bfb5754e85aee9dfa694c4336b30c260bd25959f2a1e3e1fb",
+      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Portable-4.2.0.zip"
     },
     "setup_default": {
-      "name": "Loom-Setup-4.1.0-Default.exe",
-      "size": 14725465,
-      "sha256": "84537ec11a1128ee6b4bfbad1abdbd34992017716efe999d5ce4c6770fe0297e",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.1.0/Loom-Setup-4.1.0-Default.exe"
+      "name": "Loom-Setup-4.2.0-Default.exe",
+      "size": 14738824,
+      "sha256": "1b2a33cfe3d23e93bdf8a3c28c1c3ec462d567b30925f3356c6f548184561215",
+      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Setup-4.2.0-Default.exe"
     },
     "portable_default": {
-      "name": "Loom-Portable-4.1.0-Default.zip",
-      "size": 12782230,
-      "sha256": "c22d59079e3e026bfae1c1c84f01e236de080b1566cc3b9ed0cd39f6c199b744",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.1.0/Loom-Portable-4.1.0-Default.zip"
+      "name": "Loom-Portable-4.2.0-Default.zip",
+      "size": 12795589,
+      "sha256": "fb487fefc3e9583a8e2cc1a9e84da039fd83a2cb84c054896858b87974d7edd1",
+      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Portable-4.2.0-Default.zip"
     }
   }
 }
