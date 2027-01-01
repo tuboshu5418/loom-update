@@ -1,12 +1,12 @@
 {
   "model": "latest-only",
-  "version": "4.3.1",
+  "version": "4.3.2",
   "date": "2027-01-01",
   "branch": "4.3",
   "channel": "experience",
   "security_minimum": "3.3.12",
-  "notes": "Loom 4.3.1：修复白名单空名单误自动接收；新增崩溃黑匣子；反馈令牌内置新版",
-  "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.3.1",
-  "portable": "https://github.com/tuboshu5418/loom-update/releases/download/v4.3.1/Loom-Portable-4.3.1.zip",
-  "portable_sha256": "f3a7cb045a922702824e72411df19f063faeafcb8eaa579ada8a0fcc78457bc8"
+  "notes": "Loom 4.3.2：设置闪退排查（回退主题色页新绘制）；黑匣子升级带模块定位",
+  "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.3.2",
+  "portable": "https://github.com/tuboshu5418/loom-update/releases/download/v4.3.2/Loom-Portable-4.3.2.zip",
+  "portable_sha256": "9ce0cdc43b81330fb86723f0191121dc5fe0cc4ecd7bc2ad95bbb7c45ee33b91"
 }
