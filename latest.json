@@ -1,54 +1,12 @@
 {
-  "schema": 2,
   "model": "latest-only",
-  "repo": "https://github.com/tuboshu5418/loom-update",
-  "updated": "2027-01-01",
-  "tool_store": "https://tuboshu5418.github.io/loom-update/tool-store/manifest.json",
-  "latest": {
-    "version": "4.2.0",
-    "date": "2027-01-01",
-    "branch": "4.2",
-    "channel": "experience",
-    "security_minimum": "3.3.12",
-    "notes": "Loom 4.2.0：加速白名单进入设置、液态玻璃实验主题（深/浅）、主题色与字体系统（字体色/仅提示描边/可设分层字号）、设置窗口拖动、低权限反馈密钥随全部产物分发",
-    "latest": true,
-    "repo": "https://github.com/tuboshu5418/loom-update",
-    "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.2.0",
-    "setup": {
-      "name": "Loom-Setup-4.2.0.exe",
-      "size": 91252900,
-      "sha256": "d6d576f33dee78a8cd5c7374beaaa67683cc75557e87b6f97fe244fd48770514",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Setup-4.2.0.exe"
-    },
-    "portable": {
-      "name": "Loom-Portable-4.2.0.zip",
-      "size": 89309665,
-      "sha256": "e49be14150f37d0bfb5754e85aee9dfa694c4336b30c260bd25959f2a1e3e1fb",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Portable-4.2.0.zip"
-    },
-    "setup_full": {
-      "name": "Loom-Setup-4.2.0.exe",
-      "size": 91252900,
-      "sha256": "d6d576f33dee78a8cd5c7374beaaa67683cc75557e87b6f97fe244fd48770514",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Setup-4.2.0.exe"
-    },
-    "portable_full": {
-      "name": "Loom-Portable-4.2.0.zip",
-      "size": 89309665,
-      "sha256": "e49be14150f37d0bfb5754e85aee9dfa694c4336b30c260bd25959f2a1e3e1fb",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Portable-4.2.0.zip"
-    },
-    "setup_default": {
-      "name": "Loom-Setup-4.2.0-Default.exe",
-      "size": 14738824,
-      "sha256": "1b2a33cfe3d23e93bdf8a3c28c1c3ec462d567b30925f3356c6f548184561215",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Setup-4.2.0-Default.exe"
-    },
-    "portable_default": {
-      "name": "Loom-Portable-4.2.0-Default.zip",
-      "size": 12795589,
-      "sha256": "fb487fefc3e9583a8e2cc1a9e84da039fd83a2cb84c054896858b87974d7edd1",
-      "url": "https://github.com/tuboshu5418/loom-update/releases/download/v4.2.0/Loom-Portable-4.2.0-Default.zip"
-    }
-  }
+  "version": "4.3.0",
+  "date": "2027-01-01",
+  "branch": "4.3",
+  "channel": "experience",
+  "security_minimum": "3.3.12",
+  "notes": "Loom 4.3.0：白名单免确认直传、传送名称自定义、回退上一版本、节律浅色主题+液态玻璃、自动执行器置顶、Excel 复制识别修复、一键编译打包脚本",
+  "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.3.0",
+  "portable": "https://github.com/tuboshu5418/loom-update/releases/download/v4.3.0/Loom-Portable-4.3.0.zip",
+  "portable_sha256": "348c289f7819838f6c930fa2e5bf25c461b70e345d6a46cd2457df88668507d1"
 }
