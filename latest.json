@@ -1,12 +1,12 @@
 {
   "model": "latest-only",
-  "version": "4.3.0",
+  "version": "4.3.1",
   "date": "2027-01-01",
   "branch": "4.3",
   "channel": "experience",
   "security_minimum": "3.3.12",
-  "notes": "Loom 4.3.0：白名单免确认直传、传送名称自定义、回退上一版本、节律浅色主题+液态玻璃、自动执行器置顶、Excel 复制识别修复、一键编译打包脚本",
-  "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.3.0",
-  "portable": "https://github.com/tuboshu5418/loom-update/releases/download/v4.3.0/Loom-Portable-4.3.0-b.zip",
-  "portable_sha256": "a0e6ccb6d67bdaf3bbcb0df11d7be408ee8ce671116d54e21cf0bbffcde0e47c"
+  "notes": "Loom 4.3.1：修复白名单空名单误自动接收；新增崩溃黑匣子；反馈令牌内置新版",
+  "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.3.1",
+  "portable": "https://github.com/tuboshu5418/loom-update/releases/download/v4.3.1/Loom-Portable-4.3.1.zip",
+  "portable_sha256": "f3a7cb045a922702824e72411df19f063faeafcb8eaa579ada8a0fcc78457bc8"
 }
