@@ -1,17 +1,17 @@
-# Loom 织机 v4.0.0 · 安装与使用
+﻿# Loom 织机 v4.3.3 · 安装与使用
 
 ## 安装
 
-交付目录的 `Loom-Setup-4.0.0.exe`（全量）与 `Loom-Setup-4.0.0-Default.exe`（默认包）是**单文件安装包**，不需要另装 .NET、NSIS 或 Inno Setup，也不联网下载组件。
+交付目录的 `Loom-Setup-4.3.3.exe`（全量）与 `Loom-Setup-4.3.3-Default.exe`（默认包）是**单文件安装包**，不需要另装 .NET、NSIS 或 Inno Setup，也不联网下载组件。
 
-1. 双击 `Loom-Setup-4.0.0.exe`。
+1. 双击 `Loom-Setup-4.3.3.exe`。
 2. 默认安装到 `%LOCALAPPDATA%\Programs\Loom`，可点“浏览…”改目录，再点“安装 Loom”。
 3. 安装程序会创建桌面和开始菜单快捷方式，并在“设置 → 应用 → 已安装的应用”登记卸载项。安装结束可立即启动。
-4. 静默安装（批量分发 / 自动测试）：`Loom-Setup-4.0.0.exe /S`，同样安装到默认目录。也可加 `/DIR=D:\Apps\Loom` 指定目录；自动化/隔离测试可加 `/NoShell` 跳过快捷方式和卸载登记（仅释放文件）。安装器和卸载器都是原生 Win32 程序，内置 miniz 解压 ZIP，不调用 PowerShell。
+4. 静默安装（批量分发 / 自动测试）：`Loom-Setup-4.3.3.exe /S`，同样安装到默认目录。也可加 `/DIR=D:\Apps\Loom` 指定目录；自动化/隔离测试可加 `/NoShell` 跳过快捷方式和卸载登记（仅释放文件）。安装器和卸载器都是原生 Win32 程序，内置 miniz 解压 ZIP，不调用 PowerShell。
 
 卸载：从开始菜单右键卸载，或运行安装目录里的 `uninstall.exe /uninstall`。卸载会结束安装目录内的 Loom / H2O 中继进程，移除快捷方式、HKCU 卸载登记和程序文件（不会主动删除你保存的下载文件）。
 
-如果不希望安装，可直接解压 `Loom-Portable-4.0.0.zip` 到任意目录，运行 `loom.exe`。便携包内是不含个人缓存和运行日志的干净运行目录。
+如果不希望安装，可直接解压 `Loom-Portable-4.3.3.zip` 到任意目录，运行 `loom.exe`。便携包内是不含个人缓存和运行日志的干净运行目录。
 
 ## 启动后做什么
 
@@ -32,7 +32,7 @@
   - 平衡受力分析器：物理工具。推荐在浏览器中打开它的自检地址 `.../平衡受力分析器/index.html#selftest` 查看当前机器结果。
   - 保卫你的 H₂O v4：**1114 物种 / 53 条分子路线反应 / 44 张常驻试剂卡**；每支试管的 H₂O 用蓝色矩形水位条表示，损失下降、盈利上升，满格为初始水量的 2 倍；搜索/分类/价格排序/仅可负担、反制窗口、浓度、可选战壕 3×3、权限日志、本地存档与导出。详见该目录 README。
   - 下载器：独立 `tools\下载器\main.exe`，Loom 手绘卡片界面、自适应窗口；HTTP(S) 用内置线程池，其他常用协议随附 curl / aria2c。网络下载带浏览器 UA/Accept 与 Bilibili Referer，兼容忽略 Range 的服务器（自动单流转储）。
-  - GitHub加速：4.0.0 重做无黑框圆角界面——顶部标题与状态胶囊、一张主状态卡、单行主/次操作按钮与底部提示；显示系统代理/8118/是否生效，一键开启、取消等待、关闭、刷新、打开 GitHub/Loom；异步进度与中文错误提示，浅/深色、DPI 缩放；命令行参数仍兼容。
+  - GitHub加速：4.3.3 重做无黑框圆角界面——顶部标题与状态胶囊、一张主状态卡、单行主/次操作按钮与底部提示；显示系统代理/8118/是否生效，一键开启、取消等待、关闭、刷新、打开 GitHub/Loom；异步进度与中文错误提示，浅/深色、DPI 缩放；命令行参数仍兼容。
   - 链接解析：自研 Loom 解析封装（无外部解析器字样）+ 圆角 GUI，粘贴链接解析、自选清晰度、筛选含音频、发送到下载器；纯视频可选“合并下载（带声音）”——调用 Loom 下载器 `--headless-merge` 后台静默多线程下载视频/音频，再由随工具附带的 `bin\ffmpeg.exe` 合并（不再由解析器直接合并）；进度/取消/输出路径提示完整。
   - 网盘下载：自研界面，分享链接/提取码识别、文件列表多选；输入链接后若需要登录会自动弹出登录提示（扫码/粘贴凭证，登录成功自动重新解析并显示文件树），随后可选文件下载；下载走 Loom 全局加速（8118 代理），可单开运行；支持范围以该工具 README 为准。
   - 自动执行器、软件打包器保持原功能。
@@ -92,10 +92,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\package.ps1 -NoR
 
 产物在 `release\`：
 
-- `Loom-Setup-4.0.0.exe` — 全量单文件安装包（含全部工具；原生 ZIP 解压 + 快捷方式 + HKCU 卸载登记）
-- `Loom-Portable-4.0.0.zip` — 全量便携运行包
-- `Loom-Setup-4.0.0-Default.exe` — 默认包单文件安装包（不含链接解析/自动执行器/软件打包器/网盘下载，可由工坊补下）
-- `Loom-Portable-4.0.0-Default.zip` — 默认包便携运行包
+- `Loom-Setup-4.3.3.exe` — 全量单文件安装包（含全部工具；原生 ZIP 解压 + 快捷方式 + HKCU 卸载登记）
+- `Loom-Portable-4.3.3.zip` — 全量便携运行包
+- `Loom-Setup-4.3.3-Default.exe` — 默认包单文件安装包（不含链接解析/自动执行器/软件打包器/网盘下载，可由工坊补下）
+- `Loom-Portable-4.3.3-Default.zip` — 默认包便携运行包
 - `SHA256SUMS.txt`、`manifest.json` — 校验与元数据
 
 `-SkipBuild` 跳过编译直接用现有产物；`-NoRun` 打包后不自动启动；`-Version x.y.z` 改版本标签。只构建不打包用 `packaging\build.ps1`。
@@ -157,7 +157,7 @@ g++ -std=c++14 -O2 -finput-charset=UTF-8 -Iloom_windows tests\blacklist_test.cpp
 
 本轮还使用 `-DLOOM_TEST_HARNESS` 测试构建（不进入安装包）验证了 `WM_LOOM_ASK` 默认 3078ms 自动接收、黑名单 `secret.tmp` 立即拒绝且不弹窗，以及工坊动态分类点击后的条目数；测试代码由 `LOOM_TEST_*` 环境变量启动，正常 `loom.exe` 不包含这些分支。
 
-## Loom 4.0.0 操作补充
+## Loom 4.3.3 操作补充
 
 - **退出整个软件**：`Ctrl+Alt+Q`（全局，任意窗口），托盘菜单「退出 Exit (Ctrl+Alt+Q)」同样可用。会先保存队列索引并恢复系统代理。
 - **传送显示方式**：传送界面上选后普通点击会按当前模式发送；多选开启后点击为切换选中/取消，不再清空之前的已选主机。投梭开始后顶部出现实时日志磁吸条（成功/失败/拒绝及原因）；约 9 秒无日志自动隐藏。
@@ -168,7 +168,7 @@ g++ -std=c++14 -O2 -finput-charset=UTF-8 -Iloom_windows tests\blacklist_test.cpp
 - **工坊新工具**：人体节律提醒（`tools\人体节律提醒\index.html`）：输入出生日期（localStorage 保存），悬浮卡可拖动，内部设置字号/不透明度/自动透明/点击穿透。体力 23 天、情绪 28 天、智力 33 天，本地多条随机建议。
 - **物理工具磁吸**：平衡受力分析器里拖动弹簧端点时，与水平/垂直夹角 <1° 会吸附并加粗；拖动物体角点/边中点可吸附到其它对象的角点/边中点，每命中一次线宽 +1.3px（可叠加两次）。原求解、JSON 保存、质点开关不变；`#selftest` 109/109。
 - **共享工具存储库**：`https://tuboshu5418.github.io/loom-update/tool-store/manifest.json`（与 `index.json` 相同，镜像也在 Pages 的 `tool-store/`）是唯一工具下载清单。客户端每次启动后台先取 Cloudflare Pages、失败回退 GitHub Pages，解析校验后原子写入 `data\settings\tools-store.json`；工坊可下载条目只来自这份最新清单（失败时使用上次成功缓存），旧 `tools.json` 与随包 `tools\manifest.json` 不再是下载回退。发布新工具只需更新 `tuboshu5418/loom-update` 的 `tool-store/`，不需要重发 Loom 安装包。反馈密钥只用 `LOOM_FEEDBACK_TOKEN` / 本机 `feedback_token.txt` 写入 `loom-feedback` 仓库，不能用于发布。
-- **仅最新版**：当前 4.0.0 是唯一最新体验版；不再有 stable 概念或旧版本索引。更新只读 `latest.txt`；`security_minimum` 仍会在低于安全最低版本时强制升级到最新版。发布与清理步骤见 `docs\发布与自动更新.md`。
+- **仅最新版**：当前 4.3.3 是唯一最新体验版；不再有 stable 概念或旧版本索引。更新只读 `latest.txt`；`security_minimum` 仍会在低于安全最低版本时强制升级到最新版。发布与清理步骤见 `docs\发布与自动更新.md`。
 
 ## Loom 4.2.0 外观与下载设置补充
 - **反馈开箱可用（4.2.0）**：安装包/便携包/源码包/编译包的 `data\settings\feedback_token.txt` 均内置同一把**低权限**反馈密钥（仅反馈仓库可写、永久有效）；用户无需手填。凭据仍是本机可替换文件：`LOOM_FEEDBACK_TOKEN` 环境变量或 `%LOCALAPPDATA%\Loom\feedback_token.txt` 优先于随包文件（见 `feedback_token()` 读取顺序）。
