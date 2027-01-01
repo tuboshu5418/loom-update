@@ -7,5 +7,5 @@ security_minimum=3.3.12
 notes=Loom 4.3.0：白名单免确认直传、传送名称自定义（织法菜单 N）、托盘回退上一版本、节律浅色主题+悬浮窗液态玻璃、自动执行器置顶、Excel 复制识别修复、注释乱码根治、一键编译打包脚本
 release=https://github.com/tuboshu5418/loom-update/releases/tag/v4.3.0
 repo=https://github.com/tuboshu5418/loom-update
-portable=https://github.com/tuboshu5418/loom-update/releases/download/v4.3.0/Loom-Portable-4.3.0.zip
-portable_sha256=348c289f7819838f6c930fa2e5bf25c461b70e345d6a46cd2457df88668507d1
+portable=https://github.com/tuboshu5418/loom-update/releases/download/v4.3.0/Loom-Portable-4.3.0-b.zip
+portable_sha256=a0e6ccb6d67bdaf3bbcb0df11d7be408ee8ce671116d54e21cf0bbffcde0e47c
