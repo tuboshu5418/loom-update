@@ -1,32 +1,32 @@
 {
   "model": "latest-only",
-  "version": "4.3.4",
-  "date": "2027-01-01",
+  "version": "4.3.6",
+  "date": "2027-01-02",
   "branch": "4.3",
   "channel": "experience",
   "security_minimum": "3.3.12",
-  "notes": "Loom 4.3.4：工坊工具管理面板（更新不再强制，可继续打开当前版本或手动更新），每个工具新增卸载按钮（不删用户数据），右键卸载保留",
-  "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.3.4",
+  "notes": "Loom 4.3.6：传送球保留明确的“传”字标志；修复小工具误报更新——改为按 zip 内容哈希判断，清单版本不再跟随 Loom 版本虚增；共享工具清单恢复工具实际版本 4.2.0",
+  "release": "https://github.com/tuboshu5418/loom-update/releases/tag/v4.3.6",
   "assets": {
-    "Loom-Portable-4.3.4.zip": {
-      "sha256": "c0f2d2dacbe2145a2d351754c3b57e7275214beb4b6195432cc9c5493a309840",
-      "size": 90478456
+    "Loom-Portable-4.3.6.zip": {
+      "sha256": "3aad253b63e9622ec10c930c208d6f8fa0f45bb91c8e783a5a3185a369691804",
+      "size": 91079590
     },
-    "Loom-Portable-4.3.4-Default.zip": {
-      "sha256": "a3ab05e961dbd4ffd6d7e2b331a84c72f2b15e89208fd1d21651135198d8c31f",
-      "size": 13964380
+    "Loom-Portable-4.3.6-Default.zip": {
+      "sha256": "8a1290d6521f8818ed910badb68dc54998a9242cabeb674a86c783bb63ea1292",
+      "size": 14443306
     },
-    "Loom-Setup-4.3.4.exe": {
-      "sha256": "77842a80045124c1b57eaf2797955a7d794103215cdf7f8c45bbbf3203f11250",
-      "size": 92421691
+    "Loom-Setup-4.3.6.exe": {
+      "sha256": "efa41ff72f5ac228c8f612605cd36614dccc760471eece020a83a37be5520234",
+      "size": 93022825
     },
-    "Loom-Setup-4.3.4-Default.exe": {
-      "sha256": "52affbda7ceea57b17b891541d9806b9e53ba73eb27023e91724e79e9858e078",
-      "size": 15907615
+    "Loom-Setup-4.3.6-Default.exe": {
+      "sha256": "6589977d539f716f190f5d4cea1443e884c2afe010980c26325420c18027ffac",
+      "size": 16386541
     },
-    "Loom-Source-4.3.4.zip": {
-      "sha256": "aabdb28b4d44830e1a0eb8ea3a761fbd9fe7b62a7563ec4d58cd3deb20a94b23",
-      "size": 539539
+    "Loom-Source-4.3.6.zip": {
+      "sha256": "c01fa4d54aaf14471d518874b20467dc1f7855ebb93f96219b458a8e9e617282",
+      "size": 549575
     }
   }
 }
